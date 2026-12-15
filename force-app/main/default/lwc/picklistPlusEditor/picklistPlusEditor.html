@@ -1,0 +1,134 @@
+<template>
+    <div class={groupClass} role="group" aria-labelledby="group-label">
+        <div class="slds-form-element__label label-row">
+            <template lwc:if={required}><abbr class="slds-required" title="required">*</abbr></template>
+            <span id="group-label" class="field-label">{label}</span>
+            <template lwc:if={helpText}>
+                <lightning-helptext class="slds-m-left_xx-small" content={helpText}></lightning-helptext>
+            </template>
+        </div>
+
+        <div class="slds-form-element__control">
+            <template lwc:if={hasPills}>
+                <ul class="pills" aria-label="Selected values">
+                    <template for:each={pills} for:item="pill">
+                        <li key={pill.value} class="pill-item">
+                            <span class={pill.className} title={pill.title}>
+                                <span class="slds-pill__label pill-label">{pill.label}</span>
+                                <template lwc:if={editable}>
+                                    <lightning-button-icon
+                                        class="pill-remove"
+                                        icon-name="utility:close"
+                                        variant="bare"
+                                        size="small"
+                                        alternative-text={pill.removeLabel}
+                                        title={pill.removeLabel}
+                                        data-value={pill.value}
+                                        onclick={handleRemove}
+                                    ></lightning-button-icon>
+                                </template>
+                            </span>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template lwc:elseif={readOnly}>
+                <p class="slds-text-color_weak empty-text">No values selected.</p>
+            </template>
+
+            <template lwc:if={editable}>
+                <div class="slds-combobox_container">
+                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                        <lightning-icon
+                            class="slds-input__icon slds-input__icon_left"
+                            icon-name="utility:search"
+                            size="x-small"
+                        ></lightning-icon>
+                        <input
+                            class="slds-input search"
+                            type="search"
+                            role="combobox"
+                            autocomplete="off"
+                            aria-autocomplete="list"
+                            aria-expanded="true"
+                            aria-controls="option-list"
+                            aria-activedescendant={activeDescendant}
+                            aria-label={searchLabel}
+                            placeholder="Type to search, Enter to pick"
+                            oninput={handleSearch}
+                            onkeydown={handleKeyDown}
+                        />
+                    </div>
+                </div>
+
+                <div class="toolbar slds-grid slds-grid_vertical-align-center slds-m-top_xx-small">
+                    <span class="slds-text-body_small slds-text-color_weak count slds-col" aria-live="polite">{countText}</span>
+                    <template lwc:if={showSelectAll}>
+                        <lightning-button
+                            class="select-all"
+                            variant="base"
+                            label={selectAllLabel}
+                            onclick={handleSelectAll}
+                            disabled={selectAllDisabled}
+                        ></lightning-button>
+                        <span class="slds-m-horizontal_x-small slds-text-color_weak" aria-hidden="true">|</span>
+                        <lightning-button
+                            class="clear-all"
+                            variant="base"
+                            label="Clear"
+                            onclick={handleClear}
+                            disabled={clearDisabled}
+                        ></lightning-button>
+                    </template>
+                </div>
+
+                <div class="option-box slds-m-top_xx-small" style={listStyle}>
+                    <ul
+                        id="option-list"
+                        class="slds-listbox slds-listbox_vertical"
+                        role="listbox"
+                        aria-multiselectable="true"
+                        aria-label={label}
+                    >
+                        <template for:each={optionViews} for:item="opt">
+                            <li key={opt.value} role="presentation" class="slds-listbox__item">
+                                <div
+                                    id={opt.id}
+                                    class={opt.className}
+                                    role="option"
+                                    aria-selected={opt.ariaSelected}
+                                    aria-disabled={opt.ariaDisabled}
+                                    data-index={opt.index}
+                                    onmousedown={handleOptionMouseDown}
+                                    onclick={handleOptionClick}
+                                >
+                                    <span class="slds-media__figure slds-listbox__option-icon check">
+                                        <template lwc:if={opt.selected}>
+                                            <lightning-icon
+                                                icon-name="utility:check"
+                                                size="x-small"
+                                                class="slds-current-color"
+                                            ></lightning-icon>
+                                        </template>
+                                    </span>
+                                    <span class="slds-media__body option-label">{opt.label}</span>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                    <template lwc:if={noOptionViews}>
+                        <p class="slds-p-around_small slds-text-color_weak no-matches">{noMatchesText}</p>
+                    </template>
+                </div>
+
+                <template lwc:if={limitText}>
+                    <p class="slds-text-body_small slds-m-top_xx-small limit-text">{limitText}</p>
+                </template>
+            </template>
+        </div>
+
+        <template lwc:if={errorMessage}>
+            <div class="slds-form-element__help error-text" role="alert">{errorMessage}</div>
+        </template>
+    </div>
+</template>

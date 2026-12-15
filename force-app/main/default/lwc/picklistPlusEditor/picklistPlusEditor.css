@@ -1,0 +1,67 @@
+.label-row {
+    display: flex;
+    align-items: center;
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: var(--slds-g-spacing-2, 0.5rem);
+}
+
+.pill-item {
+    margin: 0 var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-1, 0.25rem) 0;
+}
+
+.pill {
+    height: auto;
+}
+
+/* Full value text: wrap instead of cutting it off. */
+.pill-label {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+}
+
+/* Read-only pills have no remove button, so give the label its own padding (it was clipped). */
+.pill-label:only-child {
+    padding: 0 var(--slds-g-spacing-2, 0.5rem);
+}
+
+.pill-unknown {
+    border-style: dashed;
+}
+
+.option-box {
+    overflow-y: auto;
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+}
+
+.option {
+    cursor: pointer;
+}
+
+.option-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.check {
+    min-width: var(--slds-g-sizing-5, 1rem);
+}
+
+.is-selected {
+    background-color: var(--slds-g-color-brand-base-95, #edf4ff);
+    color: var(--slds-g-color-on-surface-3, #03234d);
+}
+
+.is-disabled {
+    cursor: not-allowed;
+    color: var(--slds-g-color-on-surface-1, #747474);
+}
+
+.search::-webkit-search-cancel-button {
+    cursor: pointer;
+}

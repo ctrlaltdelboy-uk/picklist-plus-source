@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Picklist Plus (Flow)</masterLabel>
+    <description
+    >Searchable multi-select picklist editor for Flow screens. Uses the field's values for the record type, and gives back the picks as text, a text collection and a count.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="objectName" type="String" label="Object API name" required="true" role="inputOnly" description="e.g. Contact" />
+            <property
+                name="fieldName"
+                type="String"
+                label="Field API name"
+                required="true"
+                role="inputOnly"
+                description="A multi-select picklist field on that object, e.g. Interests__c"
+            />
+            <property name="label" type="String" label="Label" role="inputOnly" description="Leave blank to use the field label." />
+            <property name="helpText" type="String" label="Help text" role="inputOnly" />
+            <property
+                name="value"
+                type="String"
+                label="Value"
+                description="Input: values to start with, separated by semicolons (e.g. {!Contact.Interests__c}). Output: the picks in the same format."
+            />
+            <property
+                name="recordTypeId"
+                type="String"
+                label="Record type ID"
+                role="inputOnly"
+                description="Optional. Show the values for this record type. Leave blank for the default record type."
+            />
+            <property
+                name="controllingValue"
+                type="String"
+                label="Controlling field value"
+                role="inputOnly"
+                description="Optional. For dependent picklists: only show values valid for this controlling value. Leave blank to show all values."
+            />
+            <property name="required" type="Boolean" label="Required" default="false" role="inputOnly" />
+            <property name="readOnly" type="Boolean" label="Read only" default="false" role="inputOnly" />
+            <property
+                name="maxSelections"
+                type="Integer"
+                label="Maximum selections"
+                default="0"
+                role="inputOnly"
+                description="Most values the user can pick. 0 means no limit."
+            />
+            <property name="rowsShown" type="Integer" label="Rows shown" default="6" role="inputOnly" />
+            <property name="hideSelectAll" type="Boolean" label="Hide Select all and Clear" default="false" role="inputOnly" />
+            <property name="selectedValues" type="String[]" label="Selected values (collection)" role="outputOnly" />
+            <property name="selectedCount" type="Integer" label="Number selected" role="outputOnly" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,10 @@
+# Salesforce Code Analyzer settings for this project.
+engines:
+  # This package has no Flows, and the Flow engine needs Python 3.10+.
+  flow:
+    disable_engine: true
+ignores:
+  # Jest tests are never deployed or packaged (.forceignore). They call LDS test wire adapters directly
+  # (getRecord.emit) and fake platform events, which the LWC rules are not meant for.
+  files:
+    - "**/__tests__/**"

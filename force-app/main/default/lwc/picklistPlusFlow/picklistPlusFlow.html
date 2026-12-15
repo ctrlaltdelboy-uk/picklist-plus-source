@@ -1,0 +1,24 @@
+<template>
+    <template lwc:if={problem}>
+        <p class="problem slds-text-color_error" role="alert">{problem}</p>
+    </template>
+    <template lwc:elseif={isLoading}>
+        <div class="slds-is-relative slds-p-vertical_x-large">
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </div>
+    </template>
+    <template lwc:else>
+        <c-picklist-plus-editor
+            label={editorLabel}
+            help-text={editorHelpText}
+            options={options}
+            value={editorValue}
+            read-only={readOnly}
+            required={required}
+            max-selections={maxSelections}
+            rows-shown={rowsShown}
+            show-select-all={showSelectAll}
+            onchange={handleChange}
+        ></c-picklist-plus-editor>
+    </template>
+</template>

@@ -1,0 +1,10 @@
+{
+  "orgName": "Picklist Plus PE Test",
+  "edition": "Professional",
+  "features": [],
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    }
+  }
+}

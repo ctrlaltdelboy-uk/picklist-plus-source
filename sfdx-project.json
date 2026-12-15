@@ -1,0 +1,24 @@
+{
+    "packageDirectories": [
+        {
+            "path": "force-app",
+            "default": true,
+            "package": "Picklist Plus",
+            "versionName": "Version 1.0",
+            "versionNumber": "1.0.0.NEXT",
+            "versionDescription": "A searchable multi-select picklist editor for Lightning record pages and Flow screens."
+        },
+        {
+            "path": "demo",
+            "default": false
+        }
+    ],
+    "name": "picklist-plus",
+    "namespace": "sslabs",
+    "sfdcLoginUrl": "https://login.salesforce.com",
+    "sourceApiVersion": "65.0",
+    "packageAliases": {
+        "Picklist Plus": "0HogK0000006MVhSAM",
+        "Picklist Plus@1.0.0-1": "04tgK000000gCftQAE"
+    }
+}

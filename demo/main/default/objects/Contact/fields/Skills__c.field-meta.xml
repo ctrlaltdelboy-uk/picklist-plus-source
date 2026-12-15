@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Skills__c</fullName>
+    <description>Demo dependent multi-select for Picklist Plus (controlled by Skill Area). Not part of the package.</description>
+    <label>Skills</label>
+    <required>false</required>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <controllingField>Skill_Area__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Apex and Lightning Web Components development</fullName>
+                <default>false</default>
+                <label>Apex and Lightning Web Components development</label>
+            </value>
+            <value>
+                <fullName>Flow and process automation</fullName>
+                <default>false</default>
+                <label>Flow and process automation</label>
+            </value>
+            <value>
+                <fullName>Data migration and integration (MuleSoft, APIs)</fullName>
+                <default>false</default>
+                <label>Data migration and integration (MuleSoft, APIs)</label>
+            </value>
+            <value>
+                <fullName>Security, sharing and permission design</fullName>
+                <default>false</default>
+                <label>Security, sharing and permission design</label>
+            </value>
+            <value>
+                <fullName>Business analysis and requirements gathering</fullName>
+                <default>false</default>
+                <label>Business analysis and requirements gathering</label>
+            </value>
+            <value>
+                <fullName>Project management</fullName>
+                <default>false</default>
+                <label>Project management</label>
+            </value>
+            <value>
+                <fullName>Training and user adoption</fullName>
+                <default>false</default>
+                <label>Training and user adoption</label>
+            </value>
+            <value>
+                <fullName>Change management</fullName>
+                <default>false</default>
+                <label>Change management</label>
+            </value>
+            <value>
+                <fullName>Copywriting</fullName>
+                <default>false</default>
+                <label>Copywriting</label>
+            </value>
+            <value>
+                <fullName>Graphic design</fullName>
+                <default>false</default>
+                <label>Graphic design</label>
+            </value>
+            <value>
+                <fullName>Video production</fullName>
+                <default>false</default>
+                <label>Video production</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Technical</controllingFieldValue>
+            <valueName>Apex and Lightning Web Components development</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Technical</controllingFieldValue>
+            <valueName>Flow and process automation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Technical</controllingFieldValue>
+            <valueName>Data migration and integration (MuleSoft, APIs)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Technical</controllingFieldValue>
+            <valueName>Security, sharing and permission design</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Business</controllingFieldValue>
+            <valueName>Business analysis and requirements gathering</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Business</controllingFieldValue>
+            <valueName>Project management</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Business</controllingFieldValue>
+            <valueName>Training and user adoption</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Business</controllingFieldValue>
+            <valueName>Change management</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Creative</controllingFieldValue>
+            <valueName>Copywriting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Creative</controllingFieldValue>
+            <valueName>Graphic design</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Creative</controllingFieldValue>
+            <valueName>Video production</valueName>
+        </valueSettings>
+    </valueSet>
+    <visibleLines>6</visibleLines>
+</CustomField>
