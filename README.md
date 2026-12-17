@@ -2,6 +2,8 @@
 
 A free, 100% native Salesforce component for editing multi-select picklists. It replaces the cramped dual list box with a searchable list of tick boxes and removable pills. It works on Lightning record pages (desktop and phone) and in Flow screens.
 
+![Picklist Plus in action: type to search, Enter to pick, click to pick, one click to remove](docs/images/picklist-plus-demo.gif)
+
 - Install and user guide: https://success-solutions.co.uk/apps/picklist-plus
 - Built by Darren Ferneyhough at Success Solutions Ltd (https://success-solutions.co.uk)
 - How it was built: most of the code was written with Claude, Anthropic's AI coding assistant. Darren designed it and tested every feature in Salesforce orgs, including Professional Edition and on a phone.
